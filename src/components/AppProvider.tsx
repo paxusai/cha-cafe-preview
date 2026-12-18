@@ -29,6 +29,9 @@ interface AppState {
   logo: Logo;
   /** Client capabilities have been detected (false during SSR/first paint) */
   ready: boolean;
+  /** The opening sequence has handed over to the page (true at once when it is skipped/hidden) */
+  introDone: boolean;
+  setIntroDone: (v: boolean) => void;
   /** OS-level prefers-reduced-motion */
   reducedMotion: boolean;
   /** User pressed the pause-motion control (WCAG 2.2.2) */
@@ -96,6 +99,7 @@ export function AppProvider({ children, logo }: { children: ReactNode; logo: Log
   const [isMobile, setMobile] = useState(false);
   const [lowPower, setLowPower] = useState(false);
   const [ready, setReady] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
 
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -187,6 +191,8 @@ export function AppProvider({ children, logo }: { children: ReactNode; logo: Log
     return {
       logo,
       ready,
+      introDone,
+      setIntroDone,
       reducedMotion,
       motionPaused,
       setMotionPaused,
@@ -209,7 +215,7 @@ export function AppProvider({ children, logo }: { children: ReactNode; logo: Log
       toast,
       notify,
     };
-  }, [logo, ready, reducedMotion, motionPaused, setMotionPaused, isMobile, lowPower, cart, addToCart, setQty, cartOpen, order, addToOrder, setOrderQty, orderOpen, orderLocation, openOrder, toast, notify]);
+  }, [logo, ready, introDone, reducedMotion, motionPaused, setMotionPaused, isMobile, lowPower, cart, addToCart, setQty, cartOpen, order, addToOrder, setOrderQty, orderOpen, orderLocation, openOrder, toast, notify]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -65,10 +65,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* First-visit preloader only: hide it before paint for returning visitors. */}
+        {/* Opening sequence once per session (?intro replays it); hidden before paint otherwise and when motion is paused. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('cha:visited'))document.documentElement.classList.add('visited')}catch(e){}`,
+            __html: `try{if(!/[?&]intro\\b/.test(location.search)&&(sessionStorage.getItem('cha:intro')||localStorage.getItem('cha:motionPaused')==='true'))document.documentElement.classList.add('visited')}catch(e){}`,
           }}
         />
         <noscript>

@@ -67,7 +67,9 @@ function LocationPill() {
 export function Hero({ media }: { media: Media }) {
   const root = useRef<HTMLElement>(null);
   const progress = useRef(0);
-  const { cinematic: motionOk, allow3D, ready, openOrder, isMobile } = useApp();
+  const { cinematic: motionOk, allow3D, ready: appReady, introDone, openOrder, isMobile } = useApp();
+  // Hold the hero's entrance until the opening sequence hands over, so it plays as the wave reveals it.
+  const ready = appReady && introDone;
   // §4.1: mobile and reduced motion get a static hero (photo + leaf draw only).
   const cinematic = motionOk && !isMobile;
   const clock = useRef<HTMLSpanElement>(null);

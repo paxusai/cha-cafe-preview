@@ -20,7 +20,9 @@ interface Props {
  */
 export function SplitHeadline({ as: Tag = "h2", children, className = "", immediate, delay = 0, stagger = 0.035, id }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const { cinematic, ready } = useApp();
+  const { cinematic, ready: appReady, introDone } = useApp();
+  // Immediate (hero) headlines wait for the opening sequence to hand over.
+  const ready = appReady && (!immediate || introDone);
 
   useGSAP(
     () => {
